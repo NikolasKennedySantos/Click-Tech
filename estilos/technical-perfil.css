@@ -1,0 +1,473 @@
+/* RESET */
+
+* {
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+.perfil-body {
+background:#f4f6f9;
+font-family:Arial, sans-serif;
+}
+
+/* TOPBAR */
+
+.perfil-topbar {
+
+max-width:1100px;
+margin:0 auto;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 20px;
+
+}
+
+.perfil-logo {
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:bold;
+}
+
+.perfil-logo-box {
+background:#2aa4d8;
+color:white;
+padding:8px 12px;
+border-radius:6px;
+}
+
+/* CONTAINER */
+
+.perfil-container {
+
+max-width:1100px;
+margin:0 auto;
+
+display:flex;
+gap:24px;
+
+padding:30px 20px;
+
+}
+
+/* SIDEBAR */
+
+.perfil-sidebar {
+
+width:240px;
+min-width:240px;
+
+background:white;
+
+border-radius:14px;
+
+overflow:hidden;
+
+}
+
+.perfil-card {
+
+padding:28px 20px;
+
+border-bottom:1px solid #eef1f5;
+
+text-align:center;
+
+}
+
+.perfil-avatar {
+
+width:80px;
+height:80px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+}
+
+.perfil-avatar.grande {
+
+width:90px;
+height:90px;
+
+}
+
+/* MENU */
+
+.perfil-menu {
+display:flex;
+flex-direction:column;
+}
+
+.perfil-menu-item {
+
+padding:14px 18px;
+
+border:none;
+
+background:white;
+
+cursor:pointer;
+
+text-align:left;
+
+font-size:14px;
+
+display:flex;
+align-items:center;
+gap:8px;
+
+border-left:3px solid transparent;
+
+}
+
+.perfil-menu-item:hover {
+background:#f2f6fb;
+}
+
+.perfil-menu-item.ativo {
+
+background:#e9f3fa;
+
+border-left:3px solid #2aa4d8;
+
+font-weight:bold;
+
+color:#2aa4d8;
+
+}
+
+/* CONTENT */
+
+.perfil-content {
+
+flex:1;
+
+background:white;
+
+border-radius:14px;
+
+padding:32px;
+
+}
+
+.perfil-descricao {
+
+font-size:14px;
+color:#6b7280;
+
+margin-top:5px;
+
+margin-bottom:20px;
+
+}
+
+/* FOTO */
+
+.perfil-foto-area {
+
+display:flex;
+
+gap:20px;
+
+align-items:center;
+
+margin-bottom:20px;
+
+}
+
+/* BOTÕES */
+
+.perfil-btn {
+
+background:#f0f0f0;
+
+padding:8px 14px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+display:inline-block;
+
+font-size:14px;
+
+}
+
+.perfil-btn input {
+display:none;
+}
+
+.perfil-btn-link {
+
+background:none;
+
+border:none;
+
+color:red;
+
+cursor:pointer;
+
+margin-left:10px;
+
+}
+
+.perfil-btn-salvar {
+
+background:#2aa4d8;
+
+color:white;
+
+border:none;
+
+padding:10px 18px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.perfil-btn-cancelar {
+
+background:white;
+
+border:1px solid #ccc;
+
+padding:10px 18px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+.perfil-hint {
+
+font-size:12px;
+
+color:#888;
+
+margin-top:6px;
+
+}
+
+/* FORM */
+
+.perfil-form label {
+
+display:block;
+
+margin-top:14px;
+
+margin-bottom:6px;
+
+font-size:14px;
+
+}
+
+.perfil-form input {
+
+width:100%;
+
+padding:10px;
+
+border:1px solid #d1d5db;
+
+border-radius:8px;
+
+font-size:14px;
+
+}
+
+.perfil-info {
+
+font-size:12px;
+
+color:#888;
+
+display:block;
+
+margin-top:4px;
+
+}
+
+.perfil-grid-2 {
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:20px;
+
+margin-top:10px;
+
+}
+
+/* AÇÕES */
+
+.perfil-acoes {
+
+display:flex;
+
+justify-content:flex-end;
+
+gap:14px;
+
+margin-top:24px;
+
+}
+
+/* ABAS */
+
+.perfil-aba {
+display:none;
+}
+
+.perfil-aba.ativa {
+display:block;
+}
+
+/* DIVIDER */
+
+.perfil-divider {
+
+border:none;
+
+border-top:1px solid #e5e7eb;
+
+margin:20px 0;
+
+}
+
+/* MODAL */
+
+.perfil-modal {
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.5);
+
+display:none;
+
+justify-content:center;
+align-items:center;
+
+}
+
+.perfil-modal-content {
+
+background:white;
+
+padding:20px;
+
+border-radius:12px;
+
+width:400px;
+
+}
+
+.perfil-modal img {
+
+width:100%;
+
+border-radius:8px;
+
+}
+
+.perfil-modal-acoes {
+
+display:flex;
+
+justify-content:flex-end;
+
+gap:10px;
+
+margin-top:12px;
+
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+.perfil-container {
+
+flex-direction:column;
+
+}
+
+.perfil-sidebar {
+
+width:100%;
+
+}
+
+.perfil-grid-2 {
+
+grid-template-columns:1fr;
+
+}
+
+}   
+
+/* ===== CORREÇÃO DO CROP ===== */
+
+.perfil-modal-content {
+
+max-width: 420px;
+width: 90%;
+
+max-height: 90vh;
+
+overflow: hidden;
+
+display: flex;
+flex-direction: column;
+
+}
+
+/* área da imagem */
+
+#perfil-imagemCrop {
+
+max-width: 100%;
+
+max-height: 60vh;
+
+object-fit: contain;
+
+display: block;
+
+margin: 0 auto;
+
+}
+
+/* container do cropper */
+
+.cropper-container {
+
+max-width: 100% !important;
+
+}
+
+/* área central do crop */
+
+.cropper-view-box,
+.cropper-face {
+
+border-radius: 50%;
+
+}
+

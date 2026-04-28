@@ -608,6 +608,7 @@ h1 {
     cursor: pointer;
 }
 
+
 .forgot-password {
     color: var(--primary-blue);
     text-decoration: none;
@@ -688,4 +689,17 @@ h1 {
     outline: none;
 }
 
-    
+.btn-tecnico {
+  margin-right: 12px;
+  padding: 8px 16px;
+  border: 1px solid #0ea5e9;
+  border-radius: 20px;
+  color: #0ea5e9;
+  background: transparent;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-tecnico:hover {
+  background: #e0f2fe;
+}

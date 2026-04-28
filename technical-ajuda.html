@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechTrust — Central de Ajuda do Técnico</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./estilos/technical-ajuda.css">
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">T</div>
+    <span class="logo-text">Tech<span>Trust</span></span>
+  </a>
+  <a 
+  href="#" 
+  class="nav-back"
+  onclick="voltarParaDash()">Voltar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">
+    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="5" fill="#4ade80"/></svg>
+    Portal do Técnico
+  </div>
+  <h1>Como podemos ajudar?</h1>
+  <div class="search-wrapper">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input class="search-input" type="text" placeholder="Descreva sua dúvida (ex: pagamento, agendamento, avaliação...)">
+  </div>
+</section>
+
+<!-- CATEGORY CARDS -->
+<div class="cards-section">
+  <div class="card">
+    <div class="card-icon">🧾</div>
+    <h3>Meus Ganhos</h3>
+    <p>Repasses, extrato financeiro e datas de pagamento.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">📅</div>
+    <h3>Agendamentos</h3>
+    <p>Gerenciar agenda, aceitar ou recusar chamados.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">⭐</div>
+    <h3>Avaliações</h3>
+    <p>Como funcionam as notas, contestações e reputação.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">🔒</div>
+    <h3>Minha Conta</h3>
+    <p>Dados cadastrais, documentos e verificação de perfil.</p>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2>Dúvidas Frequentes</h2>
+
+  <div class="faq-item open">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      <span>Como e quando recebo meus pagamentos?</span>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Os repasses são realizados automaticamente em até 3 dias úteis após a conclusão e confirmação do serviço pelo cliente. Você pode acompanhar o status de cada pagamento na seção "Meus Ganhos" no aplicativo.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      <span>Como funciona a garantia de 90 dias para o técnico?</span>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Caso o cliente acione a garantia de 90 dias, você será notificado pelo aplicativo. O retorno para correção do serviço é coberto pela TechTrust e não gera custos adicionais para o técnico quando o problema for identificado como uma falha original do serviço prestado.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      <span>O cliente pode cancelar após eu ter aceito o chamado?</span>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Sim, cancelamentos podem ocorrer até 2 horas antes do horário agendado sem penalidade para o cliente. Caso o cancelamento ocorra com menos de 2 horas de antecedência, uma taxa de compensação é aplicada e repassada a você automaticamente.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      <span>Como posso contestar uma avaliação negativa?</span>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        Acesse o chamado correspondente em "Meu Histórico", toque nos três pontos ao lado da avaliação e selecione "Contestar avaliação". Nossa equipe analisa o contexto em até 5 dias úteis e você receberá uma resposta por e-mail ou notificação no app.
+      </div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question" onclick="toggleFaq(this)">
+      <span>O que acontece se eu precisar reagendar um atendimento?</span>
+      <div class="faq-toggle">+</div>
+    </div>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">
+        É possível solicitar o reagendamento diretamente pelo aplicativo com até 4 horas de antecedência. O cliente será notificado e poderá aceitar o novo horário ou solicitar outro técnico. Reagendamentos frequentes podem impactar seu índice de confiabilidade na plataforma.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <h3>Não encontrou o que precisava?</h3>
+    <p>Nossa equipe de suporte está online e pronta para ajudar você com qualquer dúvida sobre seus atendimentos, pagamentos ou conta.</p>
+    <button class="btn-support" onclick="openModal()">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+      Falar com Suporte
+    </button>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeOnOverlay(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Falar com Suporte</h2>
+      <p>Descreva sua situação e um agente entrará em contato em breve.</p>
+      <div class="modal-status">
+        <div class="status-dot"></div>
+        Suporte online agora
+      </div>
+    </div>
+    <div class="modal-body">
+      <label for="assunto">Categoria do problema</label>
+      <select id="assunto">
+        <option value="">Selecione uma categoria...</option>
+        <option>Pagamentos e repasses</option>
+        <option>Agendamentos e chamados</option>
+        <option>Avaliações e reputação</option>
+        <option>Dados cadastrais e documentos</option>
+        <option>Acesso à conta</option>
+        <option>Outro</option>
+      </select>
+
+      <label for="mensagem">Descreva sua dúvida</label>
+      <textarea id="mensagem" rows="4" placeholder="Ex: Realizei um serviço em 20/04 e o pagamento ainda não foi creditado..."></textarea>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="btn-send" onclick="sendSupport()">Enviar solicitação</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="./scripts/technical-ajuda.js"></script>
+</body>
+</html>

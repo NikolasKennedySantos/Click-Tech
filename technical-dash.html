@@ -1,0 +1,386 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechTrust - Portal do Técnico</title>
+    <link rel="stylesheet" href="./estilos/technical-dash.css">
+    <link rel="stylesheet" href="./estilos/technical-perfil.css">
+    </head>
+    <body>
+
+    <nav class="navbar">
+
+  <!-- ESQUERDA -->
+  <div class="nav-left">
+    <div class="nav-brand">
+      <div class="nav-logo">TC</div>
+      <span>Click Tech</span>
+    </div>
+
+    <div class="nav-links">
+      <button class="nav-link active"></button>
+      <button class="nav-link" onclick="abrirOS()">
+        Ordens de Serviço
+        <span id="badge-ordens" class="badge">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- DIREITA -->
+  <div class="nav-right">
+
+    <!-- (FUTURO) PERFIL -->
+    <div class="nav-user">
+      <div class="avatar"></div>
+      <span class="user-name">Olá, Nicolly</span> 
+
+      
+      <span class="arrow">⌄</span>
+
+      <!-- DROPDOWN FUTURO -->
+      <div class="user-dropdown">
+
+        <button onclick="irParaPerfil()">
+        Perfil
+        </button>
+
+        <button onclick="irParaAjuda()">
+        Central de ajuda
+        </button>
+
+       <a href="index.html"><button>
+        Sair
+        </button></a> 
+
+    </div>
+    </div>
+
+    <!-- MOBILE -->
+    <button class="hamburger" onclick="toggleMobileMenu(this)">
+      ☰
+    </button>
+
+  </div>
+
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobile-menu">
+  <button onclick="abrirOS()">Ordens de Serviço</button>
+</div>
+
+
+
+    <div class="container">
+
+    <!-- STAT CARDS -->
+    <div class="stats-grid">
+        <div class="stat-card blue">
+        <div class="stat-card-header">
+            <span class="icon">$</span>
+            <span>Ganhos Totais</span>
+        </div>
+        <div class="stat-value" id="stat-ganhos-valor">R$ 0,00</div>
+        <div class="stat-sub" id="stat-ganhos-sub">De 0 reparos concluídos</div>
+        </div>
+        <div class="stat-card green">
+        <div class="stat-card-header">
+            <span class="icon">✓</span>
+            <span>Concluídos</span>
+        </div>
+        <div class="stat-value" id="stat-concluidos-valor">0</div>
+        <div class="stat-sub">Total de serviços realizados</div>
+        </div>
+        <div class="stat-card gold">
+        <div class="stat-card-header">
+            <span class="icon">☆</span>
+            <span>Avaliação Média</span>
+        </div>
+        <div class="stat-value">4.7</div>
+        <div class="stat-sub">De 3 avaliações</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('reparos', this)">⏱ Reparos Ativos</button>
+        <button class="tab-btn" onclick="showTab('ganhos', this)">📊 Ganhos e Relatórios</button>
+        <button class="tab-btn" onclick="showTab('avaliacoes', this)">💬 Avaliações</button>
+    </div>
+
+
+        
+    <div id="tab-reparos" class="tab-content active">
+    <div class="reparos-grid">
+
+        <!-- Novas Solicitações -->
+        <div>
+        <div class="col-header">
+            Novas Solicitações
+            <span class="col-badge blue" id="badge-solicitacoes">0</span>
+        </div>
+        <div id="lista-solicitacoes"></div>
+        </div>
+
+        <!-- Em Andamento -->
+        <div>
+        <div class="col-header">
+            Em Andamento
+            <span class="col-badge gold" id="badge-andamento">0</span>
+        </div>
+        <div id="contador-andamento"
+            style="font-size:0.78rem; color:#94a3b8; margin-bottom:8px;">
+            0 serviços em andamento
+        </div>
+        <div id="lista-andamento"></div>
+        <button
+            id="btn-ver-mais-andamento"
+            class="btn btn-outline"
+            style="display:none; width:100%; margin-top:8px; font-size:0.82rem;"
+            onclick="toggleVerMaisAndamento()">
+            ▼ Ver mais
+        </button>
+        </div>
+
+        <!-- Concluídos -->
+        <div>
+        <div class="col-header">
+            Concluídos
+            <span class="col-badge green" id="badge-concluidos">0</span>
+        </div>
+        <div id="lista-concluidos"></div>
+        <button
+    id="btn-ver-mais-concluidos"
+    class="btn btn-outline"
+    style="display:none; width:100%; margin-top:8px; font-size:0.82rem;"
+    onclick="toggleVerMaisConcluidos()">
+    ▼ Ver mais
+    </button>
+        </div>
+
+    </div>
+    </div>
+
+    <!-- TAB: GANHOS -->
+    <div id="tab-ganhos" class="tab-content">
+    <div class="section-card">
+
+        <div class="dash-header">
+        <div class="section-title">Ganhos e Relatórios</div>
+        <div class="dash-filtros">
+            <button class="dash-filtro-btn ativo" onclick="mudarFiltro('todos', this)">Todos</button>
+            <button class="dash-filtro-btn" onclick="mudarFiltro('hoje', this)">Hoje</button>
+            <button class="dash-filtro-btn" onclick="mudarFiltro('7dias', this)">7 dias</button>
+            <button class="dash-filtro-btn" onclick="mudarFiltro('mes', this)">Este mês</button>
+
+            <div class="dash-filtro-custom">
+            <input type="date" id="filtro-data-inicio" title="Data inicial">
+            <span>até</span>
+            <input type="date" id="filtro-data-fim" title="Data final">
+            <button class="dash-filtro-btn" id="btn-filtro-custom" onclick="aplicarFiltroCustom()">Aplicar</button>
+        </div>
+        </div>
+        </div>
+
+        <div class="ganhos-mini-grid">
+        <div class="mini-card">
+            <div class="mini-card-label">Ganhos no período</div>
+            <div class="mini-card-value" id="dash-ganhos-valor">R$ 0,00</div>
+            <div class="mini-card-sub" id="dash-ganhos-sub">Baseado em 0 serviços concluídos</div>
+        </div>
+        <div class="mini-card">
+            <div class="mini-card-label">Serviços concluídos</div>
+            <div class="mini-card-value" id="dash-total-concluidos">0</div>
+            <div class="mini-card-sub" id="dash-sub-concluidos">0 serviços realizados</div>
+        </div>
+        </div>
+
+        <div class="historico-title">Histórico de Pagamentos</div>
+        <div id="dash-historico-lista">
+        <div class="dash-historico-vazio">Nenhum serviço no período selecionado.</div>
+        </div>
+
+    </div>
+    </div>
+
+    <!-- TAB: AVALIAÇÕES -->
+    <div id="tab-avaliacoes" class="tab-content">
+        <div class="section-card">
+        <div class="section-title">Avaliações dos Clientes</div>
+        <div class="avg-row">
+            <span class="star-icon">★</span>
+            <span class="avg-val">4.7</span>
+            <span class="avg-sub">Baseado em 3 avaliações</span>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+            <div>
+                <div class="review-name">Alice Brown</div>
+                <div class="review-date">23/04/2026</div>
+            </div>
+            <div class="stars">★★★★★</div>
+            </div>
+            <div class="review-text">Excelente serviço! Consertou meu telefone rapidamente e profissionalmente.</div>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+            <div>
+                <div class="review-name">Bob Wilson</div>
+                <div class="review-date">22/04/2026</div>
+            </div>
+            <div class="stars">★★★★★</div>
+            </div>
+            <div class="review-text">Muito experiente e preço justo. Recomendo muito!</div>
+        </div>
+
+        <div class="review-card">
+            <div class="review-header">
+            <div>
+                <div class="review-name">Carol Martinez</div>
+                <div class="review-date">21/04/2026</div>
+            </div>
+            <div class="stars">★★★★☆</div>
+            </div>
+            <div class="review-text">Ótimo atendimento, resolveu o problema no prazo.</div>
+        </div>
+        </div>
+    </div>
+
+    </div>
+
+    <button class="help-btn">?</button>
+    <!-- ===== CONTAINER ORDENS DE SERVIÇO ===== -->
+    <div id="os-container">
+    <div class="os-panel">
+        <div class="os-panel-header">
+        <h2>📋 Ordens de Serviço</h2>
+        <button class="os-panel-close" onclick="fecharOS()">✕</button>
+        </div>
+        <div class="os-cards-list" id="os-cards-list"></div>
+    </div>
+    </div>
+
+    <!-- ===== MODAL FORMULÁRIO ===== -->
+    <div id="modal-os">
+    <div class="modal-form">
+        <div class="modal-form-header">
+        <h3>Ordem de Serviço</h3>
+        <button class="modal-close-btn" onclick="fecharModal()">✕</button>
+        </div>
+        <div class="modal-body">
+
+        <div class="form-section-title">Identificação</div>
+        <div class="form-row">
+            <div class="form-group">
+            <label>Nº da ordem</label>
+            <input type="text" id="f-num" readonly>
+            </div>
+            <div class="form-group">
+            <label>Data</label>
+            <input type="date" id="f-data">
+            </div>
+        </div>
+
+        <div class="form-section-title">Cliente</div>
+        <div class="form-row">
+            <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="f-nome" readonly>
+            </div>
+            <div class="form-group">
+            <label>Telefone</label>
+            <input type="text" id="f-telefone" placeholder="(00) 00000-0000">
+            </div>
+        </div>
+        <div class="form-row full">
+            <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="f-email" placeholder="cliente@email.com">
+            </div>
+        </div>
+
+        <div class="form-section-title">Aparelho</div>
+        <div class="form-row">
+            <div class="form-group">
+            <label>Dispositivo</label>
+            <input type="text" id="f-dispositivo" readonly>
+            </div>
+            <div class="form-group">
+            <label>Acessórios entregues</label>
+            <input type="text" id="f-acessorios" placeholder="Cabo, capa...">
+            </div>
+        </div>
+
+        <div class="form-section-title">Serviço</div>
+        <div class="form-row full">
+            <div class="form-group">
+            <label>Problema relatado</label>
+            <input type="text" id="f-problema" readonly>
+            </div>
+        </div>
+        <div class="form-row full">
+            <div class="form-group">
+            <label>Diagnóstico técnico</label>
+            <textarea id="f-diagnostico" placeholder="Diagnóstico técnico..."></textarea>
+            </div>
+        </div>
+        <div class="form-row full">
+            <div class="form-group">
+            <label>Serviço a ser realizado</label>
+            <textarea id="f-servico" placeholder="Descreva o serviço..."></textarea>
+            </div>
+        </div>
+
+        <div class="form-section-title">Orçamento</div>
+        <div class="form-row">
+            <div class="form-group">
+            <label>Valor (R$)</label>
+            <input type="number" id="f-valor" placeholder="0,00" min="0" step="0.01">
+            </div>
+            <div class="form-group">
+            <label>Prazo estimado</label>
+            <input type="text" id="f-prazo" placeholder="Ex: 3 dias úteis">
+            </div>
+        </div>
+
+        <div class="form-section-title">Observações</div>
+        <div class="obs-box">
+            Não nos responsabilizamos por perda de dados. O equipamento pode apresentar outros defeitos não relatados.
+        </div>
+        <div class="form-row full">
+            <div class="form-group">
+            <label>Observações adicionais</label>
+            <textarea id="f-obs" placeholder="Informações adicionais..."></textarea>
+            </div>
+        </div>
+
+        <div class="assinaturas">
+            <div class="assinatura-box">
+            <label>Assinatura do cliente</label>
+            <div class="assinatura-line"></div>
+            </div>
+            <div class="assinatura-box">
+            <label>Assinatura do técnico</label>
+            <div class="assinatura-line"></div>
+            </div>
+        </div>
+
+        </div>
+        <div class="modal-footer">
+        <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-confirmar" id="btn-confirmar" onclick="confirmarOrdem()">
+            📄 Confirmar Ordem
+        </button>
+        </div>
+    </div>
+    </div>
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="./scripts/technical-dash.js"></script>
+    <script src="./scripts/technical-perfil.js"></script>
+    </body>
+    </html>
